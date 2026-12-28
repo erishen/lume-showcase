@@ -23,7 +23,7 @@ jobs:
       - name: install deps
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential libssl-dev libsqlite3-dev pkg-config clang llvm
+          sudo apt-get install -y build-essential libssl-dev libsqlite3-dev zlib1g-dev pkg-config clang llvm
 
       - name: build lume-core
         working-directory: lume-core

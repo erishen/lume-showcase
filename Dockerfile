@@ -28,7 +28,7 @@ RUN find /build/dist -type f \( -name '*.js' -o -name '*.css' \) -exec gzip -k {
 FROM alpine:3.20 AS core
 ARG APK_MIRROR=https://mirrors.aliyun.com/alpine
 RUN sed -i "s#https\?://[a-z0-9.-]*alpinelinux.org/alpine#$APK_MIRROR#g" /etc/apk/repositories \
- && apk add --no-cache build-base openssl-dev sqlite-dev pkgconf
+ && apk add --no-cache build-base openssl-dev sqlite-dev zlib-dev pkgconf
 WORKDIR /src
 COPY lume-core ./lume-core
 RUN cd lume-core && make -j"$(nproc)" && test -x bin/lume-core
@@ -37,7 +37,7 @@ RUN cd lume-core && make -j"$(nproc)" && test -x bin/lume-core
 FROM alpine:3.20 AS runtime
 ARG APK_MIRROR=https://mirrors.aliyun.com/alpine
 RUN sed -i "s#https\?://[a-z0-9.-]*alpinelinux.org/alpine#$APK_MIRROR#g" /etc/apk/repositories \
- && apk add --no-cache libcrypto3 sqlite-libs libgcc wget \
+ && apk add --no-cache libcrypto3 sqlite-libs zlib libgcc wget \
  && addgroup -S app && adduser -S app -G app
 WORKDIR /app
 COPY --from=core --chown=app:app /src/lume-core/bin/lume-core ./bin/lume-core
